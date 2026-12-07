@@ -1,15 +1,15 @@
-http 1 
+This is incomplete configuration as I have added many nodes later but the configuration for themis not available in this  repo 
+#Get Url for Original artifact
 method : GET
 url : https://api.limacharlie.io/v1/insight/oid/artifacts/originals/artifactid
 header parameter : name : Authorization
                    value: JWT
 
-http 2
+#Use Url to download artifact
 method : GET
-# use the url from the output of http 1 to download the artifact
 url : {{ $json.export }}  
 
-http 3
+#Update the yara rule
 method : POST 
 url : https://api.limacharlie.io/v1/hive/yara/oid/rule_name/data
 header parameter : name : Authorization
@@ -17,7 +17,7 @@ header parameter : name : Authorization
 Body content type : Form-URLencoded
  Name:data
  value:{{ $json.output }}
-# to activate  the YARA rule 
+
  Name:usr_mtd
- value:{"enabled": true}
+ value:{"enabled": true} # to activate  the YARA rule 
 
